@@ -162,6 +162,12 @@ The following Kubernetes log output shows the Shipping Service consuming order m
 - **Ingress routing:** Istio Gateway and VirtualService provide a defined HTTP entry point and route for the Order Service.
 - **Container registry:** versioned service images are published to GHCR and referenced by Kubernetes manifests.
 
+## Kubernetes runtime verification
+
+The screenshot below shows the Shipping Service consuming order messages from RabbitMQ in the `a433-microservices` namespace. The log output confirms that order payloads reached the consumer during the Minikube test.
+
+![Shipping Service Kubernetes logs](images/shipping-service-logs.png)
+
 ## Scope and production considerations
 
 This repository demonstrates a working learning/portfolio implementation, not a production-hardened commerce system.
