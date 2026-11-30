@@ -1,0 +1,37 @@
+﻿apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: a433-gateway
+  namespace: a433-microservices
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: a433-virtualservice
+  namespace: a433-microservices
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - a433-gateway
+  http:
+    - match:
+        - uri:
+            exact: /order
+      route:
+        - destination:
+            host: order-service.a433-microservices.svc.cluster.local
+            port:
+              number: 3000
+
+
