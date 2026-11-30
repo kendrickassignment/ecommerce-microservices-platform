@@ -112,8 +112,8 @@ The service accepts an object under the `order` property and publishes that obje
 Example using curl:
 
 ```bash
-curl -X POST http://localhost:8080/order \
-  -H "Content-Type: application/json" \
+curl -X POST http://localhost:8080/order \\
+  -H "Content-Type: application/json" \\
   -d '{"order":{"orderId":"ORD-1001","items":[{"productId":"SKU-001","quantity":2}]}}'
 ```
 
@@ -146,6 +146,14 @@ The Istio VirtualService routes the `/order` path through the `a433-gateway` to 
 
 > The deployment was exercised on Minikube with Istio. A successful end-to-end check sent an order through the gateway and verified that the Shipping Service logged the consumed order.
 
+### Runtime verification: Shipping Service
+
+The following Kubernetes log output shows the Shipping Service consuming order messages from RabbitMQ and logging the received order payloads.
+
+![Shipping Service Kubernetes logs](docs/images/shipping-service-logs.png)
+
+*Runtime evidence captured with `kubectl logs deployment/shipping-service -n a433-microservices --tail=30`.*
+
 ## Engineering decisions
 
 - **Asynchronous boundary:** RabbitMQ prevents the Order Service from needing to call the Shipping Service directly.
@@ -174,4 +182,3 @@ This portfolio repository presents the implementation in a consolidated, recruit
 
 - [Original implementation fork](https://github.com/kendrickassignment/a433-microservices)
 - [Dicoding starter repository](https://github.com/dicodingacademy/a433-microservices)
-
